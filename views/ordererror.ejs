@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Not Found | Shopiii</title>
+    <%- include('styles') %>
+</head>
+<body>
+    <%- include('navbar') %>
+    <main class="container py-5">
+        <div class="empty-state shadow-sm">
+            <h1 class="h4"><%= message %></h1>
+            <p class="text-secondary">The order may not exist, or it may not belong to your account.</p>
+            <div class="d-flex justify-content-center gap-2">
+                <a class="btn btn-primary" href="/orders">My Orders</a>
+                <a class="btn btn-outline-secondary" href="/home">Shop</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

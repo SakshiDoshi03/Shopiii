@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unauthorized | Shopiii</title>
+    <%- include('styles') %>
+</head>
+<body>
+    <%- include('navbar') %>
+    <main class="container page-shell">
+        <section class="empty-state shadow-sm">
+            <p class="text-uppercase text-danger fw-semibold small mb-2">403</p>
+            <h1 class="h3">You do not have access to this page</h1>
+            <p class="text-secondary">This area is restricted to admin users.</p>
+            <a class="btn btn-success" href="<%= currentUser ? '/home' : '/login' %>">Go Back</a>
+        </section>
+    </main>
+</body>
+</html>

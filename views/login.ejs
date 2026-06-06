@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Shopiii</title>
+    <%- include('styles') %>
+</head>
+<body>
+    <%- include('navbar') %>
+    <%- include('alert') %>
+    <main class="auth-page">
+        <section class="panel">
+            <p class="text-uppercase text-success fw-semibold small mb-2">Welcome back</p>
+            <h1 class="h3 mb-3">Login to Shopiii</h1>
+            <form class="form-grid" action="/login" method="POST">
+                <input class="form-control" type="email" name="email" placeholder="Email" required>
+                <div class="password-field">
+                    <input class="form-control" id="password" type="password" name="password" placeholder="Password" required>
+                    <button class="btn btn-outline-secondary toggle-password" type="button" data-target="password">Show</button>
+                </div>
+                <button class="btn btn-success" type="submit">Login</button>
+            </form>
+            <p class="auth-note">Don't have an account? <a href="/register">Register here</a></p>
+        </section>
+    </main>
+    <script>
+        document.querySelector('.toggle-password')?.addEventListener('click', (event) => {
+            const input = document.querySelector(`#${event.currentTarget.dataset.target}`);
+            const isHidden = input.type === 'password';
+            input.type = isHidden ? 'text' : 'password';
+            event.currentTarget.textContent = isHidden ? 'Hide' : 'Show';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | Shopiii</title>
+    <%- include('styles') %>
+</head>
+<body>
+    <%- include('navbar') %>
+    <%- include('alert') %>
+
+    <main class="container py-5">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+            <div>
+                <h1 class="h3 mb-1">My Orders</h1>
+                <p class="text-secondary mb-0">Newest orders appear first.</p>
+            </div>
+            <div class="d-flex gap-2">
+                <a class="btn btn-outline-secondary" href="/home">Shop</a>
+                <a class="btn btn-outline-success" href="/cart">Cart</a>
+            </div>
+        </div>
+
+        <% if (orders.length === 0) { %>
+            <div class="empty-state shadow-sm">
+                <h2 class="h5">No orders yet</h2>
+                <p class="text-secondary">Your placed orders will show up here.</p>
+                <a class="btn btn-success" href="/home">Browse Products</a>
+            </div>
+        <% } else { %>
+            <div class="row g-3">
+                <% orders.forEach(order => { %>
+                    <div class="col-12">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex flex-wrap justify-content-between gap-3 mb-3">
+                                    <div>
+                                        <h2 class="h5 mb-1">Order #<%= order._id %></h2>
+                                        <p class="text-secondary mb-0"><%= order.createdAt.toLocaleString() %></p>
+                                    </div>
+                                    <div class="text-md-end">
+                                        <div class="fw-semibold">$<%= order.totalAmount.toFixed(2) %></div>
+                                        <span class="badge text-bg-warning"><%= order.paymentStatus %></span>
+                                        <span class="badge text-bg-info"><%= order.orderStatus %></span>
+                                    </div>
+                                </div>
+
+                                <div class="table-responsive">
+                                    <table class="table table-sm align-middle mb-3">
+                                        <thead>
+                                            <tr>
+                                                <th>Product</th>
+                                                <th class="text-center">Quantity</th>
+                                                <th class="text-end">Price</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <% order.products.forEach(item => { %>
+                                                <tr>
+                                                    <td><%= item.product ? item.product.name : 'Product unavailable' %></td>
+                                                    <td class="text-center"><%= item.quantity %></td>
+                                                    <td class="text-end">$<%= item.price.toFixed(2) %></td>
+                                                </tr>
+                                            <% }); %>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                    <div class="text-secondary">Payment: <%= order.paymentMethod %></div>
+                                    <a class="btn btn-outline-primary btn-sm" href="/orders/<%= order._id %>">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        <% } %>
+    </main>
+</body>
+</html>

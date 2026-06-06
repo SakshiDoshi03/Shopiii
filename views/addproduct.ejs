@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product | Shopiii</title>
+    <%- include('styles') %>
+</head>
+<body>
+    <%- include('navbar') %>
+    <%- include('alert') %>
+
+    <main class="container page-shell">
+        <div class="panel mx-auto">
+            <p class="text-uppercase text-success fw-semibold small mb-2">Admin</p>
+            <h1 class="h3 mb-3">Add Product</h1>
+            <form class="form-grid" action="/addproduct" method="POST" enctype="multipart/form-data">
+                <select class="form-select" name="category" required>
+                    <option value="clothing">Clothing</option>
+                    <option value="accessory">Accessory</option>
+                    <option value="kitchen">Kitchen</option>
+                </select>
+                <input class="form-control" type="text" name="name" placeholder="Product Name" required>
+                <input class="form-control" type="number" name="price" placeholder="Price" min="0" step="0.01" required>
+                <textarea class="form-control" name="description" placeholder="Description" rows="4" required></textarea>
+                <input class="form-control" type="file" name="imageFile" accept="image/*">
+                <div class="form-text">Upload an image file or provide a public image URL below.</div>
+                <input class="form-control" type="url" name="imageUrl" placeholder="Image URL (optional)">
+                <img class="product-image d-none rounded-2 border" id="imagePreview" alt="Image preview">
+                <input class="form-control" type="number" name="stock" placeholder="Stock Quantity" min="0" required>
+                <div class="d-flex gap-2">
+                    <a class="btn btn-outline-secondary w-100" href="/admin">Cancel</a>
+                    <button class="btn btn-success w-100" type="submit">Add Product</button>
+                </div>
+            </form>
+        </div>
+    </main>
+    <script>
+        const fileInput = document.querySelector('[name="imageFile"]');
+        const imageUrlInput = document.querySelector('[name="imageUrl"]');
+        const imagePreview = document.getElementById('imagePreview');
+
+        const showPreviewFromUrl = (url) => {
+            if (!url) { imagePreview.classList.add('d-none'); return; }
+            imagePreview.src = url;
+            imagePreview.classList.remove('d-none');
+        };
+
+        imageUrlInput?.addEventListener('input', () => {
+            if (!imageUrlInput.value) {
+                imagePreview.classList.add('d-none');
+                return;
+            }
+            showPreviewFromUrl(imageUrlInput.value);
+        });
+
+        fileInput?.addEventListener('change', () => {
+            const file = fileInput.files[0];
+            if (!file) { return; }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                imagePreview.src = e.target.result;
+                imagePreview.classList.remove('d-none');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        imagePreview?.addEventListener('error', () => {
+            imagePreview.classList.add('d-none');
+        });
+    </script>
+</body>
+</html>

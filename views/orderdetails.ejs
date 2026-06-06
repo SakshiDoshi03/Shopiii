@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Details | Shopiii</title>
+    <%- include('styles') %>
+</head>
+<body>
+    <%- include('navbar') %>
+    <%- include('alert') %>
+
+    <main class="container py-5">
+        <% if (order.paymentStatus === 'Paid') { %>
+            <div class="alert alert-success w-100" style="position: static; transform: none;" role="alert">
+                Payment completed successfully.
+            </div>
+        <% } %>
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+            <div>
+                <h1 class="h3 mb-1">Order Details</h1>
+                <p class="text-secondary mb-0">Order #<%= order._id %></p>
+            </div>
+            <a class="btn btn-outline-secondary" href="/orders">Back to Orders</a>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="bg-white border rounded-2 shadow-sm">
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Product</th>
+                                    <th class="text-center">Quantity</th>
+                                    <th class="text-end">Price</th>
+                                    <th class="text-end">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% order.products.forEach(item => { %>
+                                    <tr>
+                                        <td>
+                                            <div class="fw-semibold"><%= item.product ? item.product.name : 'Product unavailable' %></div>
+                                        </td>
+                                        <td class="text-center"><%= item.quantity %></td>
+                                        <td class="text-end">$<%= item.price.toFixed(2) %></td>
+                                        <td class="text-end fw-semibold">$<%= (item.price * item.quantity).toFixed(2) %></td>
+                                    </tr>
+                                <% }); %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h2 class="h5 mb-3">Summary</h2>
+                        <div class="d-flex justify-content-between border-bottom py-2">
+                            <span>Total Amount</span>
+                            <strong>$<%= order.totalAmount.toFixed(2) %></strong>
+                        </div>
+                        <div class="d-flex justify-content-between border-bottom py-2">
+                            <span>Payment Method</span>
+                            <span><%= order.paymentMethod %></span>
+                        </div>
+                        <div class="d-flex justify-content-between border-bottom py-2">
+                            <span>Payment Status</span>
+                            <span class="badge <%= order.paymentStatus === 'Paid' ? 'text-bg-success' : order.paymentStatus === 'Failed' ? 'text-bg-danger' : 'text-bg-warning' %>"><%= order.paymentStatus %></span>
+                        </div>
+                        <div class="d-flex justify-content-between border-bottom py-2">
+                            <span>Order Status</span>
+                            <span class="badge text-bg-info"><%= order.orderStatus %></span>
+                        </div>
+                        <div class="d-flex justify-content-between py-2">
+                            <span>Order Date</span>
+                            <span class="text-end"><%= order.createdAt.toLocaleString() %></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

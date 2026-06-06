@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Product | Shopiii</title>
+    <%- include('styles') %>
+</head>
+<body>
+    <%- include('navbar') %>
+    <%- include('alert') %>
+
+    <main class="container page-shell">
+        <div class="panel mx-auto">
+            <p class="text-uppercase text-success fw-semibold small mb-2">Admin</p>
+            <h1 class="h3 mb-3">Edit Product</h1>
+            <form class="form-grid" action="/updateproduct/<%= product._id %>" method="POST" enctype="multipart/form-data">
+                <select class="form-select" name="category" required>
+                    <option value="clothing" <%= product.category === 'clothing' ? 'selected' : '' %>>Clothing</option>
+                    <option value="accessory" <%= product.category === 'accessory' ? 'selected' : '' %>>Accessory</option>
+                    <option value="kitchen" <%= product.category === 'kitchen' ? 'selected' : '' %>>Kitchen</option>
+                </select>
+                <input class="form-control" type="text" name="name" placeholder="Product Name" value="<%= product.name %>" required>
+                <input class="form-control" type="number" name="price" placeholder="Price" value="<%= product.price %>" min="0" step="0.01" required>
+                <textarea class="form-control" name="description" placeholder="Description" rows="4" required><%= product.description %></textarea>
+                <input class="form-control" type="file" name="imageFile" accept="image/*">
+                <div class="form-text">Upload a new image file to replace existing image, or provide a public URL below.</div>
+                <input class="form-control" type="url" name="imageUrl" placeholder="Image URL (optional)" value="<%= product.imageUrl || (typeof product.image === 'string' ? product.image : '') %>">
+                <% if (product.image && product.image.data) { %>
+                    <img class="product-image rounded-2 border" id="imagePreview" src="/images/<%= product._id %>" alt="Current product image">
+                <% } else if (product.imageUrl || (typeof product.image === 'string' && product.image)) { %>
+                    <img class="product-image rounded-2 border" id="imagePreview" src="<%= product.imageUrl || product.image %>" alt="Current product image">
+                <% } else { %>
+                    <img class="product-image d-none rounded-2 border" id="imagePreview" alt="Image preview">
+                <% } %>
+                <input class="form-control" type="number" name="stock" placeholder="Stock Quantity" value="<%= product.stock %>" min="0" required>
+                <div class="d-flex gap-2">
+                    <a class="btn btn-outline-secondary w-100" href="/admin">Cancel</a>
+                    <button class="btn btn-success w-100" type="submit">Update Product</button>
+                </div>
+            </form>
+        </div>
+    </main>
+    <script>
+        const fileInput = document.querySelector('[name="imageFile"]');
+        const imageUrlInput = document.querySelector('[name="imageUrl"]');
+        const imagePreview = document.getElementById('imagePreview');
+
+        const showPreviewFromUrl = (url) => {
+            if (!url) { imagePreview.classList.add('d-none'); return; }
+            imagePreview.src = url;
+            imagePreview.classList.remove('d-none');
+        };
+
+        imageUrlInput?.addEventListener('input', () => {
+            if (!imageUrlInput.value) {
+                imagePreview.classList.add('d-none');
+                return;
+            }
+            showPreviewFromUrl(imageUrlInput.value);
+        });
+
+        fileInput?.addEventListener('change', () => {
+            const file = fileInput.files[0];
+            if (!file) { return; }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                imagePreview.src = e.target.result;
+                imagePreview.classList.remove('d-none');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        imagePreview?.addEventListener('error', () => {
+            imagePreview.classList.add('d-none');
+        });
+    </script>
+</body>
+</html>

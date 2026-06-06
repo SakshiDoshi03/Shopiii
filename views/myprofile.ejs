@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Shopiii</title>
+    <%- include('styles') %>
+</head>
+<body>
+    <%- include('navbar') %>
+    <%- include('alert') %>
+
+    <main class="container page-shell">
+        <div class="panel mx-auto">
+            <p class="text-uppercase text-success fw-semibold small mb-2">Account</p>
+            <h1 class="h3 mb-3">My Profile</h1>
+
+            <form class="form-grid" action="/myprofile" method="POST">
+                <input class="form-control" type="text" name="name" placeholder="Full name" value="<%= profile.name %>" required>
+                <input class="form-control" type="email" name="email" placeholder="Email" value="<%= profile.email %>" required>
+                <input class="form-control" type="password" name="password" placeholder="New password (leave blank to keep current)">
+                <div class="form-text">Leave password blank to keep your current password. Password must be at least 6 characters to change.</div>
+
+                <div class="d-flex gap-2">
+                    <a class="btn btn-outline-secondary w-100" href="/<%= user.role === 'admin' ? 'admin' : 'home' %>">Cancel</a>
+                    <button class="btn btn-success w-100" type="submit">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

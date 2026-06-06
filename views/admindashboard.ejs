@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Shopiii</title>
+    <%- include('styles') %>
+</head>
+<body>
+    <%- include('navbar') %>
+    <%- include('alert') %>
+
+    <main class="container py-5">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+            <div>
+                <h1 class="h3 mb-1">Admin Dashboard</h1>
+                <p class="text-secondary mb-0">Store overview from MongoDB.</p>
+            </div>
+            <div class="d-flex gap-2">
+                <a class="btn btn-outline-primary" href="/admin/orders">Manage Orders</a>
+                <a class="btn btn-outline-secondary" href="/admin">Products</a>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-sm-6 col-lg-4">
+                <div class="metric-card h-100">
+                    <div class="card-body">
+                        <div class="text-secondary">Total Users</div>
+                        <div class="display-6 fw-semibold"><%= stats.totalUsers %></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <div class="metric-card h-100">
+                    <div class="card-body">
+                        <div class="text-secondary">Total Products</div>
+                        <div class="display-6 fw-semibold"><%= stats.totalProducts %></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <div class="metric-card h-100">
+                    <div class="card-body">
+                        <div class="text-secondary">Total Orders</div>
+                        <div class="display-6 fw-semibold"><%= stats.totalOrders %></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <div class="metric-card h-100">
+                    <div class="card-body">
+                        <div class="text-secondary">Total Revenue</div>
+                        <div class="display-6 fw-semibold">$<%= stats.totalRevenue.toFixed(2) %></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <div class="metric-card h-100">
+                    <div class="card-body">
+                        <div class="text-secondary">Pending Orders</div>
+                        <div class="display-6 fw-semibold"><%= stats.pendingOrders %></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <div class="metric-card h-100">
+                    <div class="card-body">
+                        <div class="text-secondary">Delivered Orders</div>
+                        <div class="display-6 fw-semibold"><%= stats.deliveredOrders %></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
